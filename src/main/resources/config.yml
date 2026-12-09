@@ -1,0 +1,61 @@
+# StyleForge 1.0.0 global settings.
+# Per-suit model data belongs in model/<suit-id>/model.yml and particles.yml.
+# Per-suit crate data belongs in shop/<suit-id>.yml. Create new suits with docs/new-suit.md.
+
+renderer:
+  # Display tracking range (vanilla Display entity setting).
+  view-range: 1.0
+  rotation-interpolation-duration: 1
+  shadow: false
+
+storage:
+  # Legacy equipment migration target and player collection directory.
+  file: equipment.yml
+  player-data-folder: playerdata
+
+physics:
+  # Keep virtual Display tracking close to its owner; the client passenger packet handles visible attachment.
+  sync-interval-ticks: 1
+  position-epsilon: 0.001
+
+debug:
+  virtual-passengers: false
+
+collection:
+  # Optional full accessory IDs granted to new players, e.g. [christmas:santa_hat].
+  starter-accessories: []
+  migrate-legacy-equipment: true
+
+shop:
+  enabled: true
+  require-vault: false
+  # All crate windows use this timezone. Date entry format: yyyy-MM-dd HH:mm.
+  timezone: Asia/Taipei
+  transaction-log: true
+  # Default GUI animation values; individual crate files may override them.
+  animation:
+    duration-ticks: 48
+    frame-interval-ticks: 2
+    rolling-slots: [10, 11, 12, 13, 14, 15, 16]
+
+announcements:
+  full-set:
+    # Broadcast only when a player receives the final missing accessory of a suit.
+    broadcast: true
+    broadcast-message: "恭喜 {player} 集齊完整套裝：{suit}！"
+    # 可使用 Minecraft 顏色名稱（例如 aqua、gold、green）或十六進位色碼（例如 #55FFFF）。
+    broadcast-color: "#55FFFF"
+    broadcast-bold: true
+    broadcast-prefix: "✦ 完整套裝達成 ✦ "
+    webhook:
+      # Discord Webhook notifications. Set enabled=true and provide a Discord webhook URL.
+      enabled: false
+      url: ""
+      message: "🎉 **{player}** 已集齊完整套裝 **{suit}**！"
+
+integrations:
+  skins-restorer:
+    # Rebuild virtual Display attachments after SkinsRestorer applies a new skin.
+    enabled: true
+
+schema-version: 2

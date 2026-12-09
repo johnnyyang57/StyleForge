@@ -1,0 +1,36 @@
+# Particle effects for this suit only. This file is independent from model.yml.
+schema-version: 2
+# One-time effect when all required parts from this suit are equipped.
+activation:
+  enabled: true
+  sound: BLOCK_NOTE_BLOCK_BELL
+  sound-volume: 0.85
+  sound-pitch: 1.25
+  snowflake:
+    particle: SNOWFLAKE
+    count: 24
+    radius: 0.52
+    height-base: 0.18
+    height-step: 0.22
+  gold:
+    particle: WAX_ON
+    count: 16
+    radius: 0.72
+    height-base: 0.4
+    height-step: 0.36
+# Looping effect while the full suit remains equipped.
+continuous:
+  enabled: true
+  interval-ticks: 8
+  snowflake:
+    particle: SNOWFLAKE
+    count: 6
+    radius: 0.62
+    height-base: 0.38
+    height-step: 0.43
+  gold:
+    particle: WAX_ON
+    count: 3
+    radius: 0.74
+    height-base: 0.72
+    height-step: 0.52

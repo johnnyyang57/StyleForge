@@ -1,0 +1,352 @@
+# One directory = one suit. Keep model node IDs stable because collections store suitId:accessoryId.
+# To add a new suit, copy templates/model.yml and templates/particles.yml into model/<new-id>/.
+schema-version: 2
+suit:
+  id: christmas
+  display-name: 聖誕套裝
+  description: 經典聖誕造型與雪花魔法效果
+  crate-id: christmas
+# Player-collectible accessories. Each entry references one key under models below.
+accessories:
+  santa_hat:
+    display-name: 聖誕帽
+    part: HAT
+    icon: RED_WOOL
+    model-key: hat
+    description: 經典紅白聖誕帽
+  snowman_shoulder:
+    display-name: 雪人肩飾
+    part: SHOULDER
+    icon: SNOW_BLOCK
+    model-key: shoulder
+    description: 固定在肩膀上的雪人
+  candy_cane_back:
+    display-name: 拐杖糖背飾
+    part: BACK
+    icon: SUGAR_CANE
+    model-key: back
+    description: 背在身後的紅白拐杖糖
+# Geometry and per-accessory transforms. Node coordinates are relative to their body-part anchor.
+models:
+  hat:
+    adjustment:
+      position:
+        x: -0.1
+        y: 0.1
+        z: 0
+      rotation:
+        x: 0
+        y: 0
+        z: 0
+      scale:
+        x: 1
+        y: 1
+        z: 1
+    nodes:
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.0
+      y: 0.02
+      z: 0.0
+      sx: 0.68
+      sy: 0.105
+      sz: 0.6
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.0
+      y: 0.055
+      z: 0.305
+      sx: 0.6
+      sy: 0.048
+      sz: 0.042
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: 0.12
+      z: -0.005
+      sx: 0.54
+      sy: 0.13
+      sz: 0.48
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.045
+      y: 0.225
+      z: -0.025
+      sx: 0.445
+      sy: 0.12
+      sz: 0.415
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.105
+      y: 0.315
+      z: -0.045
+      sx: 0.345
+      sy: 0.105
+      sz: 0.325
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.175
+      y: 0.375
+      z: -0.06
+      sx: 0.235
+      sy: 0.09
+      sz: 0.225
+      rz: -10
+    - kind: BLOCK
+      material: SNOW_BLOCK
+      x: 0.275
+      y: 0.35
+      z: -0.075
+      sx: 0.105
+      sy: 0.105
+      sz: 0.105
+  shoulder:
+    anchor:
+      position:
+        x: -0.43
+        y: -0.39
+        z: 0.13
+    adjustment:
+      position:
+        x: 0
+        y: 0
+        z: -0.1
+      rotation:
+        x: 0
+        y: 0
+        z: 0
+      scale:
+        x: 0.82
+        y: 0.82
+        z: 0.82
+    nodes:
+    - kind: BLOCK
+      material: SNOW_BLOCK
+      x: 0.0
+      y: -0.105
+      z: 0.0
+      sx: 0.31
+      sy: 0.215
+      sz: 0.27
+    - kind: BLOCK
+      material: SNOW_BLOCK
+      x: 0.0
+      y: 0.055
+      z: 0.005
+      sx: 0.245
+      sy: 0.19
+      sz: 0.22
+    - kind: BLOCK
+      material: SNOW_BLOCK
+      x: 0.0
+      y: 0.205
+      z: 0.01
+      sx: 0.19
+      sy: 0.165
+      sz: 0.18
+    - kind: BLOCK
+      material: BLACK_CONCRETE
+      x: -0.048
+      y: 0.23
+      z: 0.103
+      sx: 0.032
+      sy: 0.035
+      sz: 0.024
+    - kind: BLOCK
+      material: BLACK_CONCRETE
+      x: 0.048
+      y: 0.23
+      z: 0.103
+      sx: 0.032
+      sy: 0.035
+      sz: 0.024
+    - kind: ITEM
+      material: CARROT
+      x: 0.0
+      y: 0.185
+      z: 0.142
+      sx: 0.105
+      sy: 0.105
+      sz: 0.105
+      rx: 90
+    - kind: BLOCK
+      material: BLACK_CONCRETE
+      x: 0.0
+      y: 0.045
+      z: 0.124
+      sx: 0.04
+      sy: 0.04
+      sz: 0.022
+    - kind: BLOCK
+      material: BLACK_CONCRETE
+      x: 0.0
+      y: -0.065
+      z: 0.145
+      sx: 0.04
+      sy: 0.04
+      sz: 0.022
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.0
+      y: 0.305
+      z: 0.005
+      sx: 0.235
+      sy: 0.045
+      sz: 0.205
+    - kind: ITEM
+      material: SNOWBALL
+      x: 0.085
+      y: 0.405
+      z: -0.01
+      sx: 0.062
+      sy: 0.062
+      sz: 0.062
+    - kind: BLOCK
+      material: BROWN_WOOL
+      x: -0.205
+      y: -0.015
+      z: 0.0
+      sx: 0.135
+      sy: 0.04
+      sz: 0.045
+      rz: -22
+    - kind: BLOCK
+      material: BROWN_WOOL
+      x: 0.205
+      y: -0.015
+      z: 0.0
+      sx: 0.135
+      sy: 0.04
+      sz: 0.045
+      rz: 22
+  back:
+    adjustment:
+      position:
+        x: 0
+        y: -0.42
+        z: -0.26
+      rotation:
+        x: 0
+        y: 0
+        z: 0
+      scale:
+        x: 0.9
+        y: 0.9
+        z: 0.9
+    nodes:
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.0
+      y: -0.49
+      z: 0.0
+      sx: 0.145
+      sy: 0.7
+      sz: 0.145
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.055
+      y: -0.105
+      z: 0.0
+      sx: 0.145
+      sy: 0.145
+      sz: 0.145
+      rz: -25
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.155
+      y: -0.025
+      z: 0.0
+      sx: 0.145
+      sy: 0.145
+      sz: 0.145
+      rz: -48
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.255
+      y: -0.04
+      z: 0.0
+      sx: 0.145
+      sy: 0.145
+      sz: 0.145
+      rz: 5
+    - kind: BLOCK
+      material: WHITE_WOOL
+      x: 0.3
+      y: -0.13
+      z: 0.0
+      sx: 0.145
+      sy: 0.145
+      sz: 0.145
+      rz: 55
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: -0.76
+      z: -0.079
+      sx: 0.185
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: -0.61
+      z: -0.079
+      sx: 0.185
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: -0.46
+      z: -0.079
+      sx: 0.185
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: -0.31
+      z: -0.079
+      sx: 0.185
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.0
+      y: -0.16
+      z: -0.079
+      sx: 0.185
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.105
+      y: -0.075
+      z: -0.079
+      sx: 0.165
+      sy: 0.05
+      sz: 0.022
+      rz: -35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.215
+      y: -0.035
+      z: -0.079
+      sx: 0.165
+      sy: 0.05
+      sz: 0.022
+      rz: 35
+    - kind: BLOCK
+      material: RED_WOOL
+      x: 0.3
+      y: -0.09
+      z: -0.079
+      sx: 0.165
+      sy: 0.05
+      sz: 0.022
+      rz: 75

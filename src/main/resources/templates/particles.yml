@@ -1,0 +1,34 @@
+# Copy to model/<suit-id>/particles.yml. All values apply only to this suit.
+schema-version: 1
+activation:
+  enabled: true                    # One-time effect when all suit accessories are equipped.
+  sound: BLOCK_NOTE_BLOCK_BELL
+  sound-volume: 0.8
+  sound-pitch: 1.1
+  snowflake:
+    particle: SNOWFLAKE
+    count: 20
+    radius: 0.55
+    height-base: 0.2
+    height-step: 0.2
+  gold:
+    particle: WAX_ON
+    count: 12
+    radius: 0.7
+    height-base: 0.4
+    height-step: 0.3
+continuous:
+  enabled: true                    # Repeats while the full suit stays equipped.
+  interval-ticks: 8
+  snowflake:
+    particle: SNOWFLAKE
+    count: 5
+    radius: 0.6
+    height-base: 0.3
+    height-step: 0.4
+  gold:
+    particle: WAX_ON
+    count: 3
+    radius: 0.7
+    height-base: 0.6
+    height-step: 0.5

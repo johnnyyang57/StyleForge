@@ -1,0 +1,27 @@
+name: StyleForge
+version: '1.0.0'
+main: com.example.christmassuit.ChristmasSuitPlugin
+description: StyleForge（造型工坊）— modular Paper wardrobe, accessories, collections and crate platform.
+api-version: '26.3'
+depend: [packetevents, Vault]
+softdepend: [SkinsRestorer]
+authors: [StyleForge]
+commands:
+  styleforge:
+    description: StyleForge（造型工坊） wardrobe, shop and GUI administration
+    aliases: [xmas]
+    usage: /styleforge [shop|admin|help|reload|restart [confirm]]
+permissions:
+  styleforge.use:
+    description: Allows using the StyleForge wardrobe and shop
+    default: true
+  styleforge.admin:
+    description: Allows managing StyleForge packages, crates, player accessories and integrations
+    default: op
+  # Legacy permission aliases retained for existing LuckPerms/group assignments.
+  christmassuit.use:
+    description: Legacy ChristmasSuit use permission; kept for upgrade compatibility
+    default: false
+  christmassuit.admin:
+    description: Legacy ChristmasSuit admin permission; kept for upgrade compatibility
+    default: false

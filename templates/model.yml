@@ -1,0 +1,56 @@
+# Copy this file to plugins/StyleForge/model/<suit-id>/model.yml.
+# The folder name is the authoritative suit ID. Use lowercase a-z, 0-9, _ and -.
+schema-version: 1
+suit:
+  id: my_suit                         # Must match the folder name.
+  display-name: 我的新套裝
+  description: 在此描述套裝主題
+  crate-id: my_suit
+
+# Every accessory is permanent collection content. IDs must be unique in this suit.
+accessories:
+  sample_hat:
+    display-name: 範例帽子
+    description: 範例頭部配件
+    part: HAT                       # HAT, SHOULDER or BACK
+    icon: LEATHER_HELMET
+    model-key: hat
+  sample_shoulder:
+    display-name: 範例肩飾
+    description: 範例肩部配件
+    part: SHOULDER
+    icon: SNOW_BLOCK
+    model-key: shoulder
+  sample_back:
+    display-name: 範例背飾
+    description: 範例背部配件
+    part: BACK
+    icon: STICK
+    model-key: back
+
+# Each model-key points to one group of vanilla Display nodes.
+# Node x/y/z are local model coordinates. adjustment is applied to the entire part.
+models:
+  hat:
+    adjustment:
+      position: {x: 0.0, y: 0.0, z: 0.0}
+      rotation: {x: 0.0, y: 0.0, z: 0.0}
+      scale: {x: 1.0, y: 1.0, z: 1.0}
+    nodes:
+      - {kind: BLOCK, material: RED_WOOL, x: 0.0, y: 0.0, z: 0.0, sx: 0.35, sy: 0.18, sz: 0.35}
+  shoulder:
+    anchor:
+      position: {x: -0.43, y: -0.39, z: 0.13}
+    adjustment:
+      position: {x: 0.0, y: 0.0, z: 0.0}
+      rotation: {x: 0.0, y: 0.0, z: 0.0}
+      scale: {x: 1.0, y: 1.0, z: 1.0}
+    nodes:
+      - {kind: BLOCK, material: SNOW_BLOCK, x: 0.0, y: 0.0, z: 0.0, sx: 0.28, sy: 0.28, sz: 0.28}
+  back:
+    adjustment:
+      position: {x: 0.0, y: 0.0, z: 0.0}
+      rotation: {x: 0.0, y: 0.0, z: 0.0}
+      scale: {x: 1.0, y: 1.0, z: 1.0}
+    nodes:
+      - {kind: ITEM, material: STICK, x: 0.0, y: 0.0, z: 0.0, sx: 0.3, sy: 0.3, sz: 0.3}

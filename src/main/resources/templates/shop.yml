@@ -1,0 +1,52 @@
+# Copy to plugins/StyleForge/shop/<suit-id>.yml.
+# The file name must match model/<suit-id>/model.yml's folder name.
+schema-version: 1
+crate:
+  suit-id: my_suit
+  enabled: true
+  display-name: 我的新套裝抽獎箱
+  icon: CHEST
+  price: 250.0                    # Vault economy price per roll.
+  duplicate-refund-default: 50.0  # Used when an accessory prize has no own refund value.
+  schedule:
+    enabled: false                # false = always available; true = date interval applies.
+    start-at: 0                   # GUI writes epoch milliseconds; 0 means no start boundary.
+    end-at: 0                     # End is exclusive; expiry moves this file to shop/history/.
+  animation:
+    duration-ticks: 48
+    frame-interval-ticks: 2
+    style: CLASSIC                 # CLASSIC, CASCADE or PULSE.
+    sounds:
+      enabled: true
+      tick: minecraft:block.note_block.hat
+      reward: minecraft:ui.toast.challenge_complete
+      miss: minecraft:block.note_block.bass
+      volume: 0.65
+      pitch: 1.0
+  loot:
+    - id: sample_hat
+      type: ACCESSORY
+      accessory: sample_hat
+      display-name: 範例帽子
+      icon: LEATHER_HELMET
+      probability: 10.0
+      duplicate-refund: 60.0
+    - id: sample_shoulder
+      type: ACCESSORY
+      accessory: sample_shoulder
+      display-name: 範例肩飾
+      icon: SNOW_BLOCK
+      probability: 10.0
+      duplicate-refund: 60.0
+    - id: sample_back
+      type: ACCESSORY
+      accessory: sample_back
+      display-name: 範例背飾
+      icon: STICK
+      probability: 10.0
+      duplicate-refund: 60.0
+    - id: thank_you
+      type: NOTHING
+      display-name: 銘謝惠顧
+      icon: PAPER
+      probability: 70.0

@@ -1,0 +1,55 @@
+schema-version: 1
+# One file represents one suit's lottery crate.
+crate:
+  suit-id: christmas
+  enabled: true
+  archived: false
+  archived-at: 0
+  schedule:
+    # Disabled means always available. When enabled, players can buy only inside [start-at, end-at).
+    # Use epoch milliseconds; configure dates from /styleforge admin 管理面板.
+    enabled: false
+    start-at: 0
+    end-at: 0
+  display-name: 聖誕套裝抽獎箱
+  icon: CHEST
+  price: 250.0
+  animation:
+    duration-ticks: 48
+    frame-interval-ticks: 2
+    style: CLASSIC
+    sounds:
+      enabled: true
+      tick: minecraft:block.note_block.hat
+      reward: minecraft:ui.toast.challenge_complete
+      miss: minecraft:block.note_block.bass
+      volume: 0.65
+      pitch: 1.0
+  duplicate-refund-default: 50.0
+  loot:
+  - id: santa_hat
+    type: ACCESSORY
+    accessory: santa_hat
+    display-name: 聖誕帽
+    icon: RED_WOOL
+    probability: 25.0
+    duplicate-refund: 60.0
+  - id: snowman_shoulder
+    type: ACCESSORY
+    accessory: snowman_shoulder
+    display-name: 雪人肩飾
+    icon: SNOW_BLOCK
+    probability: 25.0
+    duplicate-refund: 60.0
+  - id: candy_cane_back
+    type: ACCESSORY
+    accessory: candy_cane_back
+    display-name: 拐杖糖背飾
+    icon: SUGAR_CANE
+    probability: 25.0
+    duplicate-refund: 60.0
+  - id: thank_you
+    type: NOTHING
+    display-name: 銘謝惠顧
+    icon: PAPER
+    probability: 25.0

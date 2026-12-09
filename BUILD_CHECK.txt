@@ -1,0 +1,38 @@
+StyleForge 1.0.0 validation report
+
+Brand and metadata
+- plugin.yml name: StyleForge
+- Chinese display name: 造型工坊
+- plugin version: 1.0.0
+- canonical command: /styleforge
+- backward-compatible command alias: /xmas
+- new permission nodes: styleforge.use, styleforge.admin
+- legacy permission nodes: christmassuit.use, christmassuit.admin (still checked for compatibility)
+- JAR artifact metadata: StyleForge-1.0.0.jar
+- data folder: plugins/StyleForge
+
+Upgrade data handling
+- On first enable, files missing from plugins/StyleForge are copied from plugins/ChristmasSuit.
+- Existing files in plugins/StyleForge are not overwritten.
+- The legacy plugins/ChristmasSuit folder is not deleted; it remains as a backup.
+
+Static checks completed
+- YAML parsing with duplicate-key detection: 12 files passed.
+- Suit package validation: 1 suit, 3 accessory definitions, 1 crate passed.
+- Brand metadata consistency: plugin.yml, Gradle archive name/version, settings.gradle.kts, build.ps1, command registration and alias passed.
+- Permission references in GUI and command code use the new StyleForge permission helper, which also accepts legacy permission nodes.
+- JDK 21 javac parse probe: no syntax-parse diagnostics were detected; full symbol/type checking could not complete because Bukkit/Paper, Adventure, PacketEvents, Vault and optional SkinsRestorer API dependencies are not present on the local classpath.
+
+Build/runtime limitations
+- The authoring environment has OpenJDK 21.0.12.1 only; project toolchain requires JDK 25.
+- Gradle is not installed in the authoring environment and external dependency downloads were not performed.
+- No compiled JAR is provided and no compile-success claim is made.
+- Paper 26.3 runtime testing, first-start data migration testing, command alias testing and actual plugin upgrade testing remain to be performed on the target server.
+
+Build on Windows with JDK 25 and Gradle 9.9.3:
+  Set-Location "D:\StyleForge-1.0.0"
+  Set-ExecutionPolicy -Scope Process Bypass -Force
+  .\build.ps1
+
+Expected output:
+  dist\StyleForge-1.0.0.jar
